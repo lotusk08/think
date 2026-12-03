@@ -2,6 +2,7 @@
     import { tick } from "svelte";
     import { browser } from "$app/env";
     import { slideFade } from "./motion.js";
+    import { shareLink } from "./link.js";
     import { show, exportRequest, markdownSource, theme, notification, notify } from "./stores.js";
 
     export let showMenu;
@@ -22,8 +23,10 @@
     }
 
     function menuShare() {
-        notify("Link copied!");
-        navigator.clipboard.writeText(location.origin + location.pathname + "#" + encodeURI($markdownSource));
+        navigator.clipboard.writeText(shareLink($markdownSource)).then(
+            () => notify("Link copied!"),
+            () => notify("Couldn't copy the link")
+        );
     }
 
     // The Export menu and its keyboard shortcuts
@@ -160,7 +163,7 @@
                     {/if}
                 </div>
                 <button
-                    class="theme-toggle menu-btn"
+                    class="menu-btn"
                     on:click={theme.toggle}
                     aria-label={$theme === 'light' ? 'Switch to dark theme' : 'Switch to light theme'}
                     title={$theme === 'light' ? 'Switch to dark theme (t)' : 'Switch to light theme (t)'}
@@ -203,7 +206,7 @@
         border-radius: 6px;
         backdrop-filter: blur(5px);
         background-color: var(--menu-bg);
-        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
+        box-shadow: var(--shadow);
         border: none;
     }
 
@@ -217,21 +220,22 @@
         box-shadow: 0 2px 15px rgba(0, 0, 0, 0.15);
     }
 
-    #menu button {
-        text-decoration: none;
-    }
-
     .menu-btn {
         display: flex;
         justify-content: center;
         align-items: center;
         width: 2.25em;
         height: 2.25em;
+        padding: 0;
         border: none;
         background-color: transparent;
         border-radius: 4px;
         transition: all 0.2s ease;
         cursor: pointer;
+    }
+
+    .menu-btn:focus-visible {
+        outline: 2px solid var(--icon-hover);
     }
 
     .menu-btn i {
@@ -262,7 +266,7 @@
         border: 1px solid var(--border-color);
         border-radius: 6px;
         background-color: var(--bg-color);
-        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
+        box-shadow: var(--shadow);
     }
 
     .export-item {
@@ -274,7 +278,7 @@
         border-radius: 4px;
         background: transparent;
         color: var(--text-color);
-        font: 400 12px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", Inter, Ubuntu, "Liberation Sans", sans-serif;
+        font: 400 12px var(--font-ui);
         text-align: left;
         cursor: pointer;
     }
@@ -288,7 +292,7 @@
     .export-item:hover,
     .export-item:focus-visible {
         outline: none;
-        background-color: rgba(127, 127, 127, 0.12);
+        background-color: var(--hover-bg);
     }
 
     .export-item:hover i,
@@ -302,20 +306,6 @@
         }
     }
 
-    .theme-toggle {
-        background: transparent;
-        border: none;
-        cursor: pointer;
-        padding: 0;
-        color: inherit;
-        outline: none;
-    }
-
-    .theme-toggle:focus-visible {
-        outline: 2px solid var(--icon-hover);
-        border-radius: 5px;
-    }
-
     #shareNotification {
         position: absolute;
         bottom: 5em;
@@ -324,11 +314,9 @@
         background-color: var(--menu-bg);
         color: var(--text-color);
         border-radius: 6px;
-        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
+        box-shadow: var(--shadow);
         border: none;
-        font-size: 10px;
-        font-weight: 400;
-        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", Inter, Ubuntu, "Liberation Sans", sans-serif, "Source Code Pro", "SF Mono", "Menlo", "Monaco", "Consolas", "Liberation Mono", "Courier New", monospace;
+        font: 400 10px var(--font-ui);
     }
 
     @media screen and (max-width: 768px) {

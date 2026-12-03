@@ -67,7 +67,7 @@ Markdown is used to create branches
 - \`<!--fold-->\` at the end of a line to hide \\\\ sub-branches by default: \\\\ click the circle to show the rest <!--fold-->
   - This branch is hidden by default!
   - This one too!
-- \`:emoji_name:\`: to insert an [emoji](https://github.com/muan/emojilib/blob/main/dist/emoji-en-US.json) \\\\ by its first keyword, \\\\ e.g. red_heart for :red_heart:
+- \`:emoji_name:\`: to insert an [emoji](https://github.com/muan/emojilib/blob/main/dist/emoji-en-US.json) \\\\ by its name, \\\\ e.g. red_heart for :red_heart: \\\\ (older names like \`heart\` still work)
 
 ### A **header** (YAML) \\\\ for advanced \\\\ configuration options <!--fold-->
 

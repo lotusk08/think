@@ -1,10 +1,12 @@
+import { splitFrontMatter } from "./options.js";
+
 // Rewrites the app's Markdown dialect into what markmap renders. markmap drops raw
 // HTML (except sized <img> tags and magic comments), so line breaks are written as
 // <br> and turned into real breaks by remarkBreaks below.
 export function replaceMarkdown(md) {
 	// The YAML header holds the app's options, read by options.js. Left in, markmap
 	// would also make its `title:` the root, above the map's own # heading.
-	md = md.replace(/^---\r?\n[\s\S]*?\n---(?:\r?\n|$)/, "");
+	md = splitFrontMatter(md).body;
 	// \\ is a shortcut for <br>, except inside `\\`
 	md = md.replace(/`\\\\`/g, "`@anti_slash@anti_slash`");
 	md = md.replace(/\\\\/g, "<br>");
@@ -27,8 +29,4 @@ export function remarkBreaks() {
 		node.children.forEach(visit);
 	};
 	return visit;
-}
-
-export function escapeHtml(text) {
-	return text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 }

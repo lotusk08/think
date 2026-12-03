@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Dark test</title>
+	<style>
+		html, body { height: 100%; margin: 0; }
+		body { background: #fff; }
+		@media (prefers-color-scheme: dark) { body { background: #1e1e1e; } }
+		#markmap { display: block; width: 100%; height: 100%; }
+	</style>
+</head>
+<body>
+	<svg id="markmap"><desc>---
+title: Dark test
+---
+# R
+## A
+### A1
+- a11
+- a12
+### A2
+## B
+### B1
+- b11
+## C
+- c1
+</desc></svg>
+	<script type="module">
+		import { Markmap } from "https://cdn.jsdelivr.net/npm/@markmap/view@1/+esm";
+		import { builtinThemes, classicTheme, defaultContentPlugins } from "https://cdn.jsdelivr.net/npm/@markmap/render@1/+esm";
+		const createMapTheme = function Te(e,t,{name:n,color:r,colorDepth:i,straight:a}){let o=Object.hasOwn(e,n)?e[n]:t,s=o.configure?o.configure({color:r,colorDepth:i}):o;if(!a)return s;let c=(e,t)=>e.side===`left`||e.side===`right`?`M${e.x},${e.y}H${(e.x+t.x)/2}V${t.y}H${t.x}`:`M${e.x},${e.y}V${(e.y+t.y)/2}H${t.x}V${t.y}`;return{...s,edge:{render:(e,t,n)=>s.edge.render(e,t,n).map(n=>n.kind===`path`?{...n,d:c(e,t)}:n)}}};
+		const root = {"id":"root","type":"heading","content":[{"type":"text","value":"R"}],"notes":[],"data":{"depth":1},"children":[{"id":"1fn8epm","type":"heading","content":[{"type":"text","value":"A"}],"notes":[],"data":{"depth":2},"children":[{"id":"169nhm6","type":"heading","content":[{"type":"text","value":"A1"}],"notes":[],"data":{"depth":3},"children":[{"id":"1fcmwmp","type":"listItem","content":[{"type":"text","value":"a11"}],"notes":[],"data":{},"children":[]},{"id":"1eio3js","type":"listItem","content":[{"type":"text","value":"a12"}],"notes":[],"data":{},"children":[]}]},{"id":"15znvx7","type":"heading","content":[{"type":"text","value":"A2"}],"notes":[],"data":{"depth":3},"children":[]}]},{"id":"1fd8t0n","type":"heading","content":[{"type":"text","value":"B"}],"notes":[],"data":{"depth":2},"children":[{"id":"1d2c1j1","type":"heading","content":[{"type":"text","value":"B1"}],"notes":[],"data":{"depth":3},"children":[{"id":"0gv4fgr","type":"listItem","content":[{"type":"text","value":"b11"}],"notes":[],"data":{},"children":[]}]}]},{"id":"1f397bo","type":"heading","content":[{"type":"text","value":"C"}],"notes":[],"data":{"depth":2},"children":[{"id":"0w7jmew","type":"listItem","content":[{"type":"text","value":"c1"}],"notes":[],"data":{},"children":[]}]}]};
+		const plugins = [...defaultContentPlugins];
+		if (false) plugins.push((await import("https://cdn.jsdelivr.net/npm/@markmap/plugin-math@1/+esm")).mathContent);
+		Markmap.create(document.getElementById("markmap"), root, {
+			theme: createMapTheme(builtinThemes, classicTheme, {"name":"classic","color":["#1f77b4","#ff7f0e","#2ca02c","#d62728","#8c564b","#e377c2","#17becf","#bcbd22"],"colorDepth":0,"straight":false}),
+			plugins,
+			wrapWidth: 500,
+			foldLevel: null ?? undefined,
+			colorScheme: "auto",
+			duration: 300
+		});
+	</script>
+</body>
+</html>

@@ -25,6 +25,8 @@ npm run dev
 
 Deploy
 
+Pushes to the production branch deploy to Cloudflare Workers (configured in `wrangler.jsonc`). To deploy by hand:
+
 ```bash
-npm run deploy
+npm run deploy:cloudflare
 ```

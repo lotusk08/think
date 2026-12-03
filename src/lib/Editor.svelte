@@ -10,6 +10,7 @@
 <script>
     import { onMount, tick } from 'svelte';
     import { get } from 'svelte/store';
+    import { EMOJI_CODE } from './emoji.js';
     import { show, markdownSource, notify, clearSavedData } from './stores.js';
     import { OPTION_KEYS } from './options.js';
     import { initialDemoContent, defaultTemplate } from './content.js';
@@ -22,7 +23,7 @@
 
     const highlight = editor => {
         // Keep the underscores of :emoji_codes: from being highlighted as emphasis
-        let code = editor.textContent.replace(/:[\w+-]+:/g, emoji => emoji.replaceAll('_', '@underscore'));
+        let code = editor.textContent.replace(EMOJI_CODE, emoji => emoji.replaceAll('_', '@underscore'));
         code = hljs.highlight(code, {
             language: 'markdown',
             ignoreUnescapedHTML: false
@@ -203,14 +204,14 @@
     }
 
     .clear i {
-        color: #d360d4;
+        color: var(--tag-color);
         font-size: 0.85rem;
     }
 
     .clear:hover,
     .clear:focus-visible {
         outline: none;
-        background-color: rgba(127, 127, 127, 0.12);
+        background-color: var(--hover-bg);
     }
 
     /* display:none rather than visibility:hidden: Safari paints the resize grip
@@ -252,8 +253,8 @@
     .editor {
         border: 0.2px solid var(--border-color);
         border-radius: 6px;
-        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
-        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", Inter, Ubuntu, "Liberation Sans", sans-serif, "Source Code Pro", "SF Mono", "Menlo", "Monaco", "Consolas", "Liberation Mono", "Courier New", monospace;
+        box-shadow: var(--shadow);
+        font-family: var(--font-ui);
         font-size: 14px;
         letter-spacing: normal;
         line-height: 20px;
@@ -266,7 +267,7 @@
     }
 
     :global(.language-xml *) {
-        color: #d360d4 !important;
+        color: var(--tag-color) !important;
         font-weight: 300 !important;
     }
 
@@ -293,11 +294,11 @@
 
     :global(.hljs-emphasis) {
         color: inherit;
-        font-size: italic;
+        font-style: italic;
     }
 
     :global(.hljs-special-tag) {
-        color: #d360d4 !important;
+        color: var(--tag-color) !important;
     }
 
     :global(.hljs-code) {

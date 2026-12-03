@@ -16,16 +16,25 @@ const DEFAULTS = {
 // Every key the YAML header understands (also highlighted by the editor)
 export const OPTION_KEYS = [...Object.keys(DEFAULTS), "mw"];
 
-// Reads the YAML front matter the same way markmap does: only at the very start.
-// Returns null when it is malformed (e.g. while being typed), so callers can keep
-// the previous options instead of flickering through the defaults.
+// The YAML front matter, as markmap reads it: only at the very start, between
+// two --- lines
+const FRONT_MATTER = /^---\r?\n(?:([\s\S]*?)\r?\n)?---(?:\r?\n|$)/;
+
+// Splits the front matter off the map. `header` is its YAML text, undefined when
+// there is none, null when an opened one isn't closed yet (still being typed).
+export function splitFrontMatter(markdown) {
+	const match = FRONT_MATTER.exec(markdown);
+	if (match) return { header: match[1] ?? "", body: markdown.slice(match[0].length) };
+	return { header: /^---\r?\n/.test(markdown) ? null : undefined, body: markdown };
+}
+
+// Returns null when the header is malformed (e.g. while being typed), so callers
+// can keep the previous options instead of flickering through the defaults.
 function readFrontMatter(markdown) {
-	if (!/^---\r?\n/.test(markdown)) return undefined;
-	// An opened header that is not closed yet is still being typed
-	const end = /\n---(?:\r?\n|$)/.exec(markdown);
-	if (!end) return null;
+	const { header } = splitFrontMatter(markdown);
+	if (header == null) return header;
 	try {
-		const data = parse(markdown.slice(4, end.index));
+		const data = parse(header);
 		return data && typeof data === "object" && !Array.isArray(data) ? data : {};
 	} catch (e) {
 		console.error("Error parsing YAML:", e);

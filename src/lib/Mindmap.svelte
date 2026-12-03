@@ -6,7 +6,7 @@
 	import { builtinThemes, classicTheme, defaultContentPlugins, escapeXml, toSVGString, tokensToCSS } from '@markmap/render';
 	import { Markmap } from '@markmap/view';
 	import { saveAs } from './saveAs.js';
-	import { escapeHtml, remarkBreaks } from './markdown.js';
+	import { remarkBreaks } from './markdown.js';
 	import { motionMs } from './motion.js';
 	import { exportRequest, markdownSource, show } from './stores.js';
 
@@ -252,7 +252,6 @@
 
 	// An interactive page that loads markmap from a CDN and shows the map as drawn here
 	function createHTML() {
-		const escapedTitle = escapeHtml(mapTitle);
 		const settings = themeSettings(JSON.parse(withLightColors(JSON.stringify(BRANCH_COLORS))));
 		const { wrapWidth, foldLevel } = viewOptions();
 		const cdn = (name) => `https://cdn.jsdelivr.net/npm/@markmap/${name}@1/+esm`;
@@ -261,7 +260,7 @@
 <head>
 	<meta charset="UTF-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
-	<title>${escapedTitle}</title>
+	<title>${escapeXml(mapTitle)}</title>
 	<style>
 		html, body { height: 100%; margin: 0; }
 		body { background: #fff; }
@@ -270,7 +269,7 @@
 	</style>
 </head>
 <body>
-	<svg id="markmap"><desc>${escapeHtml($markdownSource)}</desc></svg>
+	<svg id="markmap"><desc>${escapeXml($markdownSource)}</desc></svg>
 	<script type="module">
 		import { Markmap } from ${JSON.stringify(cdn('view'))};
 		import { builtinThemes, classicTheme, defaultContentPlugins } from ${JSON.stringify(cdn('render'))};
@@ -291,13 +290,9 @@
 </html>`;
 	}
 
-	function saveFile(content, name) {
-		saveAs(new File([content], name, { type: 'text/plain;charset=utf-8' }));
-	}
-
 	const fileExports = {
-		svg: () => saveFile(createSVG(), `${fileName}.svg`),
-		html: () => saveFile(createHTML(), `${fileName}.html`)
+		svg: () => saveAs(new Blob([createSVG()], { type: 'image/svg+xml' }), `${fileName}.svg`),
+		html: () => saveAs(new Blob([createHTML()], { type: 'text/html;charset=utf-8' }), `${fileName}.html`)
 	};
 
 	$: if ($exportRequest) {

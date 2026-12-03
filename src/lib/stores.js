@@ -2,7 +2,6 @@ import { writable, get } from "svelte/store";
 import { initialDemoContent } from "./content.js";
 
 const THEME_KEY = "theme";
-const THEME_COLORS = { light: "#FCFCF9", dark: "#1a1a1a" };
 
 // Storage can throw (private browsing, blocked site data): treat it as empty
 function readSavedTheme() {
@@ -44,9 +43,12 @@ function createThemeStore() {
   const systemTheme = () => (systemDark.matches ? "dark" : "light");
 
   function apply(value) {
-    document.documentElement.setAttribute("data-theme", value);
+    const root = document.documentElement;
+    root.setAttribute("data-theme", value);
+    // The browser UI takes the page background (app.html's --bg-color)
+    const background = getComputedStyle(root).getPropertyValue("--bg-color").trim();
     for (const meta of document.querySelectorAll('meta[name="theme-color"]')) {
-      meta.setAttribute("content", THEME_COLORS[value]);
+      meta.setAttribute("content", background);
     }
     store.set(value);
   }
