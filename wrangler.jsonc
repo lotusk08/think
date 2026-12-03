@@ -1,0 +1,9 @@
+// Cloudflare Workers: serves the static build (npm run build → build/)
+{
+	"$schema": "./node_modules/wrangler/config-schema.json",
+	"name": "think",
+	"compatibility_date": "2026-12-01",
+	"assets": {
+		"directory": "./build"
+	}
+}
