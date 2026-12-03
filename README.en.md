@@ -31,11 +31,11 @@ Using Markdown to create mind maps offers several advantages:
 
 ### Map Navigation
 - Ability to show or hide branches
-- Ability to show or hide parts of the text
+- Notes: paragraphs, tables and code blocks open in a popover
 - Automatic resizing
 
 ### More Advanced Configuration Options
-- Customize the display with themes: `focus`, `nolines`, or with CSS styles
+- Customize the display with themes: `classic`, `cards` or `minimal`
 - Control interactivity: automatic focus on the current branch, removal of resizing...
 
 For more information, see the [default mind map](https://mymarkmap.forge.apps.education.fr/)  displayed on the application.

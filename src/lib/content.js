@@ -11,7 +11,7 @@ mw: 600
 * Built from the \\\\ [markmap](https://markmap.js.org/) software
 
 ## For creating \\\\ mind maps
-- Click on <i class="fas fa-pen"></i> in the top left to **edit**
+- Click on ✏️ in the menu to **edit**
 your mind map (_keyboard shortcut: \`e\`_)
 Markdown is used to create branches
   - Heading
@@ -19,9 +19,9 @@ Markdown is used to create branches
     - \`## Subtitle\` for level 2
     - \`### Level 3\`, \`#### Level 4\` …
   - Or use a bulleted list
-    - \\\\ \`- Level 3\` \\\\ 　\`  - Level 4\` - add 2 spaces before to move to another level \\\\ \`- Level 3\`
-- Click on <i class="fas fa-eye"></i> to **hide** the editing window \\ and view only the mind map \\\\ (_keyboard shortcut: \`Escape\`_)
-- Click on <i class="fas fa-file-export"></i> to **export** \\\\ and share your mind map
+    - \`- Level 3\` \\\\ \`  - Level 4\` - add 2 spaces before to move to another level \\\\ \`- Level 3\`
+- Click on 👁️ to **hide** the editing window \\\\ and view only the mind map (_keyboard shortcut: \`Escape\`_)
+- Click on 📤 to **export** \\\\ and share your mind map
   - **PDF**: print-ready vector file, \\\\ pick _Save as PDF_ when printing (_keyboard shortcut: \`p\`_)
   - **SVG**: static vector image (_keyboard shortcut: \`s\`_)
   - **HTML**: interactive web page (_keyboard shortcut: \`h\`_)
@@ -29,17 +29,17 @@ Markdown is used to create branches
     - Add \`?m=0\` to the URL to hide the menu
   - You can store your text \\\\ on **Obsidian** or on [Stackedit](https://stackedit.io) \\\\ and display it with Think tree
     - It's recommended to save the text \\\\ of your mind map somewhere so \\\\ you can edit it later <!--fold-->
-      - \\\\ \`https://think.stevehoang.com/#URL\`
+      - \`https://think.stevehoang.com/#URL\`
       - In case of issues: \\\\ \`https://think.stevehoang.com/#https://corsproxy.io/%3FURL\`
       - On a Gitlab instance, use a \`.gitlab-ci.yml\` file to publish the md file on a public page and use that address as the URL
-- Click on <i class="fas fa-eraser"></i> to **reset** the contents.
-  -  All data from the current season will be **deleted**!
+- Click on the **eraser** in the editor to **reset** the contents
+  - All data from the current session will be **deleted**!
 
 ## How to navigate the map?
-- \\\\ Click on the **circles** at the intersection \\\\ of branches to show or hide the rest
-  - \\\\ **Command+click** on a circle to display \\\\\ only that specific branch
+- Click on the **circles** at the intersection \\\\ of branches to show or hide the rest
+  - **Command+click** on a circle to display \\\\ only that specific branch
+- Click on the **dot** after a branch to read its notes: \\\\ paragraphs, tables and code blocks
 - **Other shortcuts**
-  - **Command+click** on branch text to hide it
   - \`m\` to hide or show the menu bar
   - \`r\` to disable or enable automatic resizing
     - \`Mobile\` \\\\ Double-taps every where in mindmap \\\\ to enable automatic resizing
@@ -58,20 +58,16 @@ Markdown is used to create branches
   - \`![h​-25](URL)\`: to specify \\\\ the image height (in pixels)
 - \`\`\` \`code\` \`\`\`: To insert \`code\`
 - \`==text==\`: To highlight ==text==
-- \`++text++\`: To underline ++text++
-
-#### **HTML** <!--fold-->
-
-- \`<br>\` or \`\\\\\` to force a line break
-- \`<span style="...">text</span>\` \\\\ to change the style of an element
+- \`~~text~~\`: To strike ~~text~~ through
+- \`$x^2$\`: To write a formula: $\\sqrt{x^2+1}$
+- \`\\\\\` or \`<br>\` to force \\\\ a line break
 
 #### **Other \\\\ tags** <!--fold-->
 
 - \`<!--fold-->\` at the end of a line to hide \\\\ sub-branches by default: \\\\ click the circle to show the rest <!--fold-->
   - This branch is hidden by default!
   - This one too!
-- \`:code_emoji:\`: to insert an emoji code [:heart:](https://raw.githubusercontent.com/omnidan/node-emoji/master/lib/emoji.json)
-- \`{{hidden part}}\` to hide part \\\\ of the text: here's an example with a {{passage}} hidden \\\\ (click to show/hide)
+- \`:emoji_name:\`: to insert an [emoji](https://github.com/muan/emojilib/blob/main/dist/emoji-en-US.json) \\\\ by its first keyword, \\\\ e.g. red_heart for :red_heart:
 
 ### A **header** (YAML) \\\\ for advanced \\\\ configuration options <!--fold-->
 
@@ -80,20 +76,16 @@ Markdown is used to create branches
   - \`\`\`mw: 300\`\`\`
 - To prevent color changes \\\\for sub-branches beyond \\\\a certain level
   - \`\`\`colorFreezeLevel: 2\`\`\` \\\\ (so each branch \\\\has its own color)
-- To add specific \\\\CSS styles
-  - \`\`\`style: strong{color:red}\`\`\`
 - To apply a \\\\ specific theme
-  - \`\`\`theme: focus\`\`\`
-  - Available themes: \\\\ \`focus\`, \`nolines\`, and \`black\`
+  - \`\`\`theme: cards\`\`\`
+  - Available themes: \\\\ \`classic\` (default), \`cards\` and \`minimal\`
 - To use straight lines \\\\ instead of curves
   - \`\`\`curves: false\`\`\`
 - To add a title
   - \`\`\`title: My title\`\`\`
 - To hide sub-branches \\\\by default beyond \\\\ a certain level
   - \`\`\`initialExpandLevel: 1\`\`\`
-- To force links to open \\\\in a new tab
-  - \`\`\`openLinksInNewTab: true\`\`\`
-- To enable automatic link \\\\opening and disable the \\\\confirmation message when leaving
+- To disable the confirmation \\\\ message when leaving
   - \`\`\`disableWarningMessage: true\`\`\`
 - To control interactivity
   - \`\`\`automaticResize: false\`\`\` \\\\to disable \\\\automatic resizing
