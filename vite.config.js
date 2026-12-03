@@ -29,6 +29,8 @@ export default {
 			// markmap-lib bundles KaTeX (~270 kB) through @vscode/markdown-it-katex, yet
 			// renders math with a copy it loads from a CDN on demand
 			katex: shim('katex-shim.js'),
+			// d3 >= 7.9.2 is one pre-bundled file: import its modules directly
+			d3: shim('d3-shim.js'),
 			// markmap-lib parses front matter with `yaml`; reuse the app's smaller js-yaml
 			yaml: shim('yaml-shim.js')
 		}
