@@ -6,7 +6,8 @@
 	import { builtinThemes, classicTheme, defaultContentPlugins, escapeXml, toSVGString, tokensToCSS } from '@markmap/render';
 	import { Markmap } from '@markmap/view';
 	import { saveAs } from './saveAs.js';
-	import { remarkBreaks } from './markdown.js';
+	import { createIconContent, iconStylesheet } from './icons.js';
+	import { remarkInlineHtml } from './markdown.js';
 	import { motionMs } from './motion.js';
 	import { exportRequest, markdownSource, show } from './stores.js';
 
@@ -49,8 +50,8 @@
 	let lastTapTime = 0;
 	let fitTimer;
 
-	const PARSE_PLUGINS = [remarkMath, remarkBreaks];
-	const CONTENT_PLUGINS = [...defaultContentPlugins, mathContent];
+	const PARSE_PLUGINS = [remarkMath, remarkInlineHtml];
+	const CONTENT_PLUGINS = [...defaultContentPlugins, mathContent, createIconContent()];
 	const DURATION = 300;
 
 	// Branch colors are the app's CSS variables, so the map follows the light/dark
@@ -225,9 +226,14 @@
 		return resolved;
 	}
 
+	// The Font Awesome stylesheet, when the map shows icons
+	const iconsStylesheet = (root) => (contains(root, ['icon']) ? iconStylesheet() : undefined);
+
 	function createSVG() {
 		const svg = toSVGString(mm.result, { padding: 20 });
-		const meta = `<title>${escapeXml(mapTitle)}</title><desc>${escapeXml($markdownSource)}</desc>`;
+		const icons = iconsStylesheet(mapRoot);
+		const meta = `<title>${escapeXml(mapTitle)}</title><desc>${escapeXml($markdownSource)}</desc>` +
+			(icons ? `<style>@import url("${escapeXml(icons)}");</style>` : '');
 		return withLightColors(svg.replace(/<svg\b[^>]*>/, (tag) => tag + meta));
 	}
 
@@ -237,10 +243,11 @@
 		return JSON.stringify(value, (key, item) => (key === 'position' ? undefined : item)).replace(/</g, '\\u003c');
 	}
 
-	function usesMath(root) {
+	// Whether the map's labels or notes hold nodes of these types
+	function contains(root, types) {
 		let found = false;
 		const visit = (node) => {
-			if (node.type === 'inlineMath' || node.type === 'math') found = true;
+			if (types.includes(node.type)) found = true;
 			node.children?.forEach(visit);
 		};
 		walkTree(root, (node) => {
@@ -254,13 +261,15 @@
 	function createHTML() {
 		const settings = themeSettings(JSON.parse(withLightColors(JSON.stringify(BRANCH_COLORS))));
 		const { wrapWidth, foldLevel } = viewOptions();
+		const icons = iconsStylesheet(mapRoot);
 		const cdn = (name) => `https://cdn.jsdelivr.net/npm/@markmap/${name}@1/+esm`;
 		return `<!DOCTYPE html>
 <html lang="en">
 <head>
 	<meta charset="UTF-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
-	<title>${escapeXml(mapTitle)}</title>
+	<title>${escapeXml(mapTitle)}</title>${icons ? `
+	<link rel="stylesheet" href="${escapeXml(icons)}">` : ''}
 	<style>
 		html, body { height: 100%; margin: 0; }
 		body { background: #fff; }
@@ -276,8 +285,9 @@
 		const createMapTheme = ${createMapTheme.toString()};
 		const root = ${toScriptJSON(mapRoot)};
 		const plugins = [...defaultContentPlugins];
-		if (${usesMath(mapRoot)}) plugins.push((await import(${JSON.stringify(cdn('plugin-math'))})).mathContent);
-		Markmap.create(document.getElementById("markmap"), root, {
+		if (${contains(mapRoot, ['inlineMath', 'math'])}) plugins.push((await import(${JSON.stringify(cdn('plugin-math'))})).mathContent);
+${icons ? `		plugins.push((${createIconContent.toString()})());
+` : ''}		Markmap.create(document.getElementById("markmap"), root, {
 			theme: createMapTheme(builtinThemes, classicTheme, ${toScriptJSON(settings)}),
 			plugins,
 			wrapWidth: ${toScriptJSON(wrapWidth)},

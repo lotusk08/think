@@ -11,7 +11,7 @@ mw: 600
 * Built from the \\\\ [markmap](https://markmap.js.org/) software
 
 ## For creating \\\\ mind maps
-- Click on ✏️ in the menu to **edit**
+- Click on <i class="fas fa-pen"></i> in the menu to **edit**
 your mind map (_keyboard shortcut: \`e\`_)
 Markdown is used to create branches
   - Heading
@@ -20,8 +20,8 @@ Markdown is used to create branches
     - \`### Level 3\`, \`#### Level 4\` …
   - Or use a bulleted list
     - \`- Level 3\` \\\\ \`  - Level 4\` - add 2 spaces before to move to another level \\\\ \`- Level 3\`
-- Click on 👁️ to **hide** the editing window \\\\ and view only the mind map (_keyboard shortcut: \`Escape\`_)
-- Click on 📤 to **export** \\\\ and share your mind map
+- Click on <i class="fas fa-eye"></i> to **hide** the editing window \\\\ and view only the mind map (_keyboard shortcut: \`Escape\`_)
+- Click on <i class="fas fa-file-export"></i> to **export** \\\\ and share your mind map
   - **PDF**: print-ready vector file, \\\\ pick _Save as PDF_ when printing (_keyboard shortcut: \`p\`_)
   - **SVG**: static vector image (_keyboard shortcut: \`s\`_)
   - **HTML**: interactive web page (_keyboard shortcut: \`h\`_)
@@ -32,7 +32,7 @@ Markdown is used to create branches
       - \`https://think.stevehoang.com/#URL\`
       - In case of issues: \\\\ \`https://think.stevehoang.com/#https://corsproxy.io/%3FURL\`
       - On a Gitlab instance, use a \`.gitlab-ci.yml\` file to publish the md file on a public page and use that address as the URL
-- Click on the **eraser** in the editor to **reset** the contents
+- Click on <i class="fas fa-eraser"></i> in the editor to **reset** the contents
   - All data from the current session will be **deleted**!
 
 ## How to navigate the map?
@@ -67,6 +67,7 @@ Markdown is used to create branches
 - \`<!--fold-->\` at the end of a line to hide \\\\ sub-branches by default: \\\\ click the circle to show the rest <!--fold-->
   - This branch is hidden by default!
   - This one too!
+- \`<i class="fas fa-star"></i>\`: to insert a [Font Awesome](https://fontawesome.com/search?ic=free) icon <i class="fas fa-star"></i>
 - \`:emoji_name:\`: to insert an [emoji](https://github.com/muan/emojilib/blob/main/dist/emoji-en-US.json) \\\\ by its name, \\\\ e.g. red_heart for :red_heart: \\\\ (older names like \`heart\` still work)
 
 ### A **header** (YAML) \\\\ for advanced \\\\ configuration options <!--fold-->

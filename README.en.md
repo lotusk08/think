@@ -24,6 +24,7 @@ Using Markdown to create mind maps offers several advantages:
   - `## Subtitle` (level 2)
 - Or bullet lists to organize your map
   - For sub-levels, add two spaces before the dash
+- Icons: [Font Awesome](https://fontawesome.com/search?ic=free) (`<i class="fas fa-star"></i>`) and emoji (`:red_heart:`)
 
 ### Saving and Sharing
 - Export as PDF, SVG or interactive HTML, or copy a sharing link
