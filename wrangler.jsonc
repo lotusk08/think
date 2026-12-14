@@ -1,9 +1,12 @@
-// Cloudflare Workers: serves the static build (npm run build → build/)
+// Cloudflare Workers: serves the static build (npm run build → build/) and the MCP server at /mcp
 {
 	"$schema": "./node_modules/wrangler/config-schema.json",
 	"name": "think",
+	"main": "worker/index.js",
 	"compatibility_date": "2026-12-01",
 	"assets": {
-		"directory": "./build"
+		"directory": "./build",
+		"binding": "ASSETS",
+		"run_worker_first": ["/mcp"]
 	}
 }

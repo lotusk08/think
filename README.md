@@ -30,3 +30,17 @@ Pushes to the production branch deploy to Cloudflare Workers (configured in `wra
 ```bash
 npm run deploy:cloudflare
 ```
+
+## Use with Claude (MCP)
+
+The Worker serves a remote MCP server at `/mcp`, next to the app. Mind maps live in your browser, so the server never sees a saved map: it builds and reads share links instead.
+
+1. In claude.ai or the Claude apps, go to **Customize › Connectors › Add custom connector**.
+2. URL: `https://think.stevehoang.com/mcp`. No authentication is needed.
+
+| Tool | What it does |
+| - | - |
+| `make_mind_map` | Turns Markdown headings and lists into a link that opens the map in Think tree |
+| `read_mind_map` | Reads a Think tree link, or a raw Markdown URL (GitHub, CodiMD, HedgeDoc), and returns its Markdown |
+
+To make the endpoint private, set a token: `npx wrangler secret put MCP_TOKEN`, then add it in the connector as **Authorization: Bearer** `<MCP_TOKEN>`. `npm test` runs the endpoint's tests.
