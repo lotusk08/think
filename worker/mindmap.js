@@ -10,7 +10,7 @@ const MAX_FETCH = 1_000_000;
 export const SYNTAX = `Think tree draws a mind map from Markdown (markmap):
 - "# Title" is the root; "## Branch", "### Sub-branch"… or nested "- " bullets (two spaces per level) make the branches.
 - Inline: **bold**, _italic_, [link](https://…), ![](image URL), \`code\`, ==highlight==, ~~strike~~, $math$, and \\\\ or <br> to break a long branch onto two lines.
-- Add <!--fold--> at the end of a line to fold its sub-branches by default. :emoji_name: inserts an emoji (e.g. :red_heart:).
+- Add <!--fold--> at the end of a line to fold its sub-branches by default. :emoji_name: inserts an emoji (e.g. :red_heart:); <i class="fas fa-star"></i> inserts a Font Awesome icon (fas, far or fab).
 - A paragraph, table or code block under a branch becomes its notes.
 - Optional YAML header between --- lines: mw: 300 (max branch width), colorFreezeLevel: 2, theme: classic|cards|minimal, curves: false, title: My title, initialExpandLevel: 1, focusOnBranch: true.
 Keep branch text short (a few words); put detail in sub-branches or notes.`;
