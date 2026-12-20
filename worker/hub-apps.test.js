@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { HUB_APPS, openApp, readEmbed } from '../src/lib/hub-apps.js';
 
 test('lists IO and the five apps, plan and write signing in through IO', () => {
-	assert.deepEqual(HUB_APPS.map((a) => a.id), ['io', 'plan', 'write', 'think', 'why', 'thing']);
+	assert.deepEqual(HUB_APPS.map((a) => a.id), ['io', 'plan', 'write', 'think', 'why', 'thing', 'books']);
 	assert.equal(HUB_APPS.find((a) => a.id === 'plan').href, 'https://io.stevehoang.com/hub/open/plan');
 });
 
