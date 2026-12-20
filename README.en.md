@@ -16,7 +16,7 @@ Using Markdown to create mind maps offers several advantages:
 
 ### Integrated Editor
 - Edit your map by clicking on ✒️ in the top left (or using the "e" key)
-- View only the map by clicking on 👓 (or using the "Escape" key)
+- View only the map by clicking on 👓 or outside the editor (or using the "Escape" key)
 
 ### Idea Organization
 - Use Markdown headings to create levels

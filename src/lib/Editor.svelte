@@ -10,6 +10,7 @@
 <script>
     import { onMount, tick } from 'svelte';
     import { get } from 'svelte/store';
+    import { clickOutside } from './clickOutside.js';
     import { EMOJI_CODE } from './emoji.js';
     import { show, markdownSource, notify, clearSavedData } from './stores.js';
     import { OPTION_KEYS } from './options.js';
@@ -88,6 +89,10 @@
         editor.focus();
     }
 
+    function closeEditor() {
+        if ($show) show.set(false);
+    }
+
     $: if ($show && editor) {
         tick().then(() => editor.focus());
     }
@@ -143,7 +148,8 @@
     }
 </script>
 
-<div class="editor-panel" class:hidden={!$show}>
+<!-- A click outside closes the editor; the toolbar (#menu) has its own toggle -->
+<div class="editor-panel" class:hidden={!$show} use:clickOutside={{ handler: closeEditor, ignore: '#menu' }}>
     <div
         bind:this={editor}
         contenteditable="true"

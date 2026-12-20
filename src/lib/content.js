@@ -20,7 +20,7 @@ Markdown is used to create branches
     - \`### Level 3\`, \`#### Level 4\` …
   - Or use a bulleted list
     - \`- Level 3\` \\\\ \`  - Level 4\` - add 2 spaces before to move to another level \\\\ \`- Level 3\`
-- Click on <i class="fas fa-eye"></i> to **hide** the editing window \\\\ and view only the mind map (_keyboard shortcut: \`Escape\`_)
+- Click on <i class="fas fa-eye"></i> or outside the editor to **hide** the editing window \\\\ and view only the mind map (_keyboard shortcut: \`Escape\`_)
 - Click on <i class="fas fa-file-export"></i> to **export** \\\\ and share your mind map
   - **PDF**: print-ready vector file, \\\\ pick _Save as PDF_ when printing (_keyboard shortcut: \`p\`_)
   - **SVG**: static vector image (_keyboard shortcut: \`s\`_)
