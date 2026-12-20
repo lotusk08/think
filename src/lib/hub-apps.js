@@ -39,8 +39,8 @@ export function readEmbed(self, loc = location, store = globalThis.sessionStorag
   if (asked) {
     url.searchParams.delete('embed');
     const path = url.pathname + url.search + url.hash;
-    if (replace) replace(path);
-    else history.replaceState(history.state, '', path);
+    if (replace) {replace(path);}
+    else {history.replaceState(history.state, '', path);}
     try {
       store?.setItem(key, '1');
     } catch {
@@ -65,7 +65,7 @@ const embeds = new Map();
  * @returns {boolean}
  */
 function isEmbedded(self) {
-  if (typeof window === 'undefined') return false;
+  if (typeof window === 'undefined') {return false;}
   let held = embeds.get(self);
   if (held === undefined) {
     held = readEmbed(self);
@@ -90,9 +90,9 @@ function tellIo(data) {
  */
 export function openApp(self, id, assign = (href) => location.assign(href)) {
   const app = HUB_APPS.find((item) => item.id === id);
-  if (!app || app.id === self) return;
-  if (isEmbedded(self)) tellIo({ type: 'hub:go', app: app.id, to: '/' });
-  else assign(app.href);
+  if (!app || app.id === self) {return;}
+  if (isEmbedded(self)) {tellIo({ type: 'hub:go', app: app.id, to: '/' });}
+  else {assign(app.href);}
 }
 
 /**
@@ -100,7 +100,7 @@ export function openApp(self, id, assign = (href) => location.assign(href)) {
  * @param {string} self
  */
 function announceReady(self) {
-  if (isEmbedded(self)) tellIo({ type: 'hub:ready' });
+  if (isEmbedded(self)) {tellIo({ type: 'hub:ready' });}
 }
 
 const ICON =
@@ -134,11 +134,11 @@ export class HubApps extends Base {
 
   /** @param {PointerEvent} event */
   away = (event) => {
-    if (!event.composedPath().includes(this)) this.close();
+    if (!event.composedPath().includes(this)) {this.close();}
   };
 
   connectedCallback() {
-    if (this.shadowRoot) return;
+    if (this.shadowRoot) {return;}
     const self = this.getAttribute('self') ?? '';
     const root = this.attachShadow({ mode: 'open' });
     const style = document.createElement('style');
@@ -190,7 +190,7 @@ export class HubApps extends Base {
 
   show() {
     const { button, list } = this;
-    if (!button || !list) return;
+    if (!button || !list) {return;}
     const rect = button.getBoundingClientRect();
     list.hidden = false;
     const width = list.offsetWidth;
@@ -208,7 +208,7 @@ export class HubApps extends Base {
 
   close() {
     const { button, list } = this;
-    if (!button || !list || list.hidden) return;
+    if (!button || !list || list.hidden) {return;}
     list.hidden = true;
     button.setAttribute('aria-expanded', 'false');
     document.removeEventListener('pointerdown', this.away, true);
@@ -217,7 +217,7 @@ export class HubApps extends Base {
   /** @param {KeyboardEvent} event */
   onKey(event) {
     const { button, list } = this;
-    if (!button || !list) return;
+    if (!button || !list) {return;}
     const items = [...list.querySelectorAll('button')];
     const at = items.findIndex((item) => item === this.shadowRoot?.activeElement);
     if (event.key === 'Escape') {
@@ -244,8 +244,8 @@ export class HubApps extends Base {
  * @param {string} self
  */
 export function installHub(self) {
-  if (typeof window === 'undefined') return;
-  if (!customElements.get('hub-apps')) customElements.define('hub-apps', HubApps);
-  if (document.readyState === 'complete') announceReady(self);
-  else addEventListener('load', () => announceReady(self), { once: true });
+  if (typeof window === 'undefined') {return;}
+  if (!customElements.get('hub-apps')) {customElements.define('hub-apps', HubApps);}
+  if (document.readyState === 'complete') {announceReady(self);}
+  else {addEventListener('load', () => announceReady(self), { once: true });}
 }
