@@ -11,6 +11,7 @@
 	import { parseOptions } from '../lib/options.js';
 	import { replaceMarkdown } from '../lib/markdown.js';
 	import { isDocumentLink, readLinkedMap } from '../lib/link.js';
+	import { installHub } from '../lib/hub-apps.js';
 
 	let mindmapFromURL = false;
 
@@ -21,6 +22,7 @@
 	}
 
 	onMount(async () => {
+		installHub('think');
 		if (!hash) return;
 		try {
 			// Maps from before the emojilib upgrade get today's shortcodes
