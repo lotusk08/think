@@ -3,7 +3,9 @@
     import { browser } from "$app/env";
     import { slideFade } from "./motion.js";
     import { shareLink } from "./link.js";
+    import { get } from "svelte/store";
     import { show, exportRequest, markdownSource, theme, notification, notify } from "./stores.js";
+    import { fileName, saveToIo } from "./io.js";
 
     export let showMenu;
     export let disableWarningMessage;
@@ -29,12 +31,20 @@
         );
     }
 
+    function menuSaveToIo() {
+        const text = get(markdownSource);
+        if (!saveToIo("think", { name: fileName(text, "mindmap", "md"), mime: "text/markdown", text })) {
+            notify("Allow pop-ups for think to save to IO.");
+        }
+    }
+
     // The Export menu and its keyboard shortcuts
     const exportItems = [
         { key: "p", icon: "fa-file-pdf", label: "PDF", hint: "Print-ready vector file: pick “Save as PDF” in the print dialog", run: () => window.print() },
         { key: "s", icon: "fa-file-image", label: "SVG", hint: "Static vector image", run: () => exportRequest.set("svg") },
         { key: "h", icon: "fa-file-code", label: "HTML", hint: "Interactive web page", run: () => exportRequest.set("html") },
-        { key: "l", icon: "fa-link", label: "Link", hint: "Link that opens this map", run: menuShare }
+        { key: "l", icon: "fa-link", label: "Link", hint: "Link that opens this map", run: menuShare },
+        { key: "i", icon: "fa-cloud-arrow-up", label: "IO", hint: "Save this map's Markdown to IO's shared files", run: menuSaveToIo }
     ];
 
     let exportOpen = false;
