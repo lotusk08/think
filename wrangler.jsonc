@@ -7,6 +7,10 @@
 	"assets": {
 		"directory": "./build",
 		"binding": "ASSETS",
-		"run_worker_first": ["/mcp"]
-	}
+		"run_worker_first": ["/mcp", "/api/hub/*"]
+	},
+	"durable_objects": {
+		"bindings": [{ "name": "MCP_KEYS", "class_name": "McpKeys" }]
+	},
+	"migrations": [{ "tag": "mcp-keys", "new_sqlite_classes": ["McpKeys"] }]
 }
