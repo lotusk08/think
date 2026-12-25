@@ -129,7 +129,6 @@
     <div class="menu-container">
         <nav id="menu" transition:slideFade={{ y: 20, duration: 300 }}>
             <div class="menu-items">
-                <hub-apps self="think" class="hub"></hub-apps>
                 <button
                     on:click|preventDefault={$show ? menuView : menuEdit}
                     class="menu-btn"
@@ -229,11 +228,6 @@
 
     #menu:hover {
         box-shadow: 0 2px 15px rgba(0, 0, 0, 0.15);
-    }
-
-    .hub {
-        --hub-size: 2.25em;
-        --hub-radius: 4px;
     }
 
     .menu-btn {

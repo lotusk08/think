@@ -1,20 +1,24 @@
 // Serves the static app (build/) and a remote MCP server at /mcp so Claude can
-// make and read mind maps. /mcp is open unless the MCP_TOKEN secret is set; then
-// it needs "Authorization: Bearer <MCP_TOKEN>".
-import { bearer, serveMcp } from "./mcp-rpc.js";
+// make and read mind maps. /mcp is open until the MCP_TOKEN secret is set or a key
+// is made from IO (mcp-keys.js); then it needs "Authorization: Bearer <key>".
+import { hubKeys, mcpCaller } from "./mcp-keys.js";
+import { serveMcp } from "./mcp-rpc.js";
 import { INSTRUCTIONS, mindmapTools } from "./mindmap.js";
 
-async function sameSecret(a, b) {
-	const digest = async (value) => new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(value)));
-	const [left, right] = await Promise.all([digest(a), digest(b)]);
-	let differences = 0;
-	for (let i = 0; i < left.length; i++) differences |= left[i] ^ right[i];
-	return differences === 0;
-}
+export { McpKeys } from "./mcp-keys.js";
+
+// Plan's MCP reaches these tools over a service binding to this entrypoint, which
+// nothing outside the account can call; x-plan-scope says whether plan's caller may change things.
+export const PlanMcp = {
+	fetch(request) {
+		const write = request.headers.get("x-plan-scope") === "write";
+		const tools = mindmapTools(new URL(request.url).origin).filter((tool) => write || tool.annotations?.readOnlyHint);
+		return serveMcp(request, { name: "think", version: "1.0.0", instructions: INSTRUCTIONS, tools });
+	},
+};
 
 export async function handleMcp(request, env) {
-	const token = (env.MCP_TOKEN ?? "").trim();
-	if (token && !(await sameSecret(token, bearer(request)))) {
+	if (!(await mcpCaller(request, env))) {
 		return new Response("Unauthorized", { status: 401, headers: { "www-authenticate": "Bearer" } });
 	}
 	const tools = mindmapTools(new URL(request.url).origin);
@@ -24,6 +28,8 @@ export async function handleMcp(request, env) {
 export default {
 	async fetch(request, env) {
 		if (new URL(request.url).pathname === "/mcp") return handleMcp(request, env);
+		const keys = await hubKeys(request, env, "think", ["write"]);
+		if (keys) return keys;
 		return env.ASSETS.fetch(request);
 	},
 };
