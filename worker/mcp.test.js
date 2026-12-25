@@ -1,7 +1,7 @@
 // node --test worker/
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import worker from "./index.js";
+import worker, { PlanMcp } from "./index.js";
 
 const env = { ASSETS: { fetch: async () => new Response("app") } };
 let id = 0;
@@ -64,4 +64,23 @@ test("answers notifications with 202 and unknown methods with an error", async (
 	);
 	assert.equal(response.status, 202);
 	assert.equal((await rpc("nope")).body.error.code, -32601);
+});
+
+test("plan's binding reaches the tools without a key, even after keys are made", async () => {
+	const locked = { ...env, MCP_TOKEN: "s3cret" };
+	const call = (body, scope) =>
+		PlanMcp.fetch(
+			new Request("https://think.stevehoang.com/mcp", {
+				method: "POST",
+				headers: { "content-type": "application/json", ...(scope ? { "x-plan-scope": scope } : {}) },
+				body: JSON.stringify({ jsonrpc: "2.0", id: 1, ...body }),
+			}),
+			locked,
+		).then((r) => r.json());
+	for (const scope of ["read", "write", undefined]) {
+		const list = await call({ method: "tools/list" }, scope);
+		assert.deepEqual(list.result.tools.map((t) => t.name), ["make_mind_map", "read_mind_map"]);
+	}
+	const made = await call({ method: "tools/call", params: { name: "make_mind_map", arguments: { markdown: "# A\n## B" } } }, "read");
+	assert.ok(JSON.parse(made.result.content[0].text).link.startsWith("https://think.stevehoang.com/#"));
 });

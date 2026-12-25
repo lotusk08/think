@@ -7,6 +7,16 @@ import { INSTRUCTIONS, mindmapTools } from "./mindmap.js";
 
 export { McpKeys } from "./mcp-keys.js";
 
+// Plan's MCP reaches these tools over a service binding to this entrypoint, which
+// nothing outside the account can call; x-plan-scope says whether plan's caller may change things.
+export const PlanMcp = {
+	fetch(request) {
+		const write = request.headers.get("x-plan-scope") === "write";
+		const tools = mindmapTools(new URL(request.url).origin).filter((tool) => write || tool.annotations?.readOnlyHint);
+		return serveMcp(request, { name: "think", version: "1.0.0", instructions: INSTRUCTIONS, tools });
+	},
+};
+
 export async function handleMcp(request, env) {
 	if (!(await mcpCaller(request, env))) {
 		return new Response("Unauthorized", { status: 401, headers: { "www-authenticate": "Bearer" } });
