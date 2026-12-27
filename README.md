@@ -44,3 +44,5 @@ The Worker serves a remote MCP server at `/mcp`, next to the app. Mind maps live
 | `read_mind_map` | Reads a Think tree link, or a raw Markdown URL (GitHub, CodiMD, HedgeDoc), and returns its Markdown |
 
 To make the endpoint private, set a token: `npx wrangler secret put MCP_TOKEN`, then add it in the connector as **Authorization: Bearer** `<MCP_TOKEN>`. `npm test` runs the endpoint's tests.
+
+plan's MCP (plan.stevehoang.com/mcp) offers these tools too, so an AI connected to plan can make and read maps without its own think connection. plan reaches them through a service binding to the `PlanMcp` entrypoint in `worker/index.js`, which nothing outside the Cloudflare account can call, so it needs no key here.
