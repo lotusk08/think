@@ -23,10 +23,10 @@ function hashOf(link) {
 	return at === -1 ? link : link.slice(at + 1);
 }
 
-// Same decoding as the app: decodeURI, then whatever escapes can be decoded
+// Same decoding as the app: decodeURIComponent, then whatever escapes can be decoded
 export function decodeHash(hash) {
 	try {
-		return decodeURI(hash);
+		return decodeURIComponent(hash);
 	} catch {
 		return hash.replace(/(?:%[\da-f]{2})+/gi, (escapes) => {
 			try {

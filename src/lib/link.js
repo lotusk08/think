@@ -4,6 +4,10 @@ const CORS_PROXY = "https://corsproxy.io/?url=";
 
 export const isDocumentLink = (hash) => hash.startsWith("http");
 
+// Whether a hash holds a map or a document link, rather than an anchor (#section)
+// followed inside a map: Markdown that makes a map has a heading, a list or a header
+export const isMapHash = (hash) => isDocumentLink(hash) || /^\s*(?:#|[-*+] |---)|\n/.test(decodeHash(hash));
+
 // Link that opens this map
 export function shareLink(markdown) {
 	return location.origin + location.pathname + "#" + encodeURI(markdown);
@@ -17,10 +21,11 @@ export async function readLinkedMap(hash) {
 	return response.text();
 }
 
-// Hand-edited links can hold a stray %: then decode what can be
-function decodeHash(hash) {
+// Every escape is decoded, %23 too: phones and chat apps write a link's second # that
+// way. Hand-edited links can hold a stray %: then decode what can be
+export function decodeHash(hash) {
 	try {
-		return decodeURI(hash);
+		return decodeURIComponent(hash);
 	} catch {
 		return hash.replace(/(?:%[\da-f]{2})+/gi, (escapes) => {
 			try {
